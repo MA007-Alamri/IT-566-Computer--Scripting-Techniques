@@ -3,3 +3,4 @@
 config/family_expenses_config.yaml
 Pipfile.lock
 .venv
+logs/
