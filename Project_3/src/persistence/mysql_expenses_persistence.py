@@ -20,3 +20,23 @@ class MySQLExpensesPersistence:
             user=self._db_config["connection"]["config"]["user"],
             password=self._db_config["connection"]["config"]["password"]
         )
+
+         # SQL Query Constants
+        self._SELECT_ALL_EXPENSES = \
+            f"SELECT expense_id, expense_date, category_name, expense_amount " \
+            f"FROM family_expenses, expense_category " \
+            f"WHERE family_expenses.category_id = expense_category.category_id"
+
+    def get_all_expenses(self) -> list:
+        """Returns a list of all expenses."""
+        try:
+            connection = self._db_pool.get_connection()
+            with connection:
+                cursor = connection.cursor()
+                with cursor:
+                    cursor.execute(self._SELECT_ALL_EXPENSES)
+                    results = cursor.fetchall()
+                return results
+
+        except Exception as e:
+            print(f"Problem accessing database: {e}") 
