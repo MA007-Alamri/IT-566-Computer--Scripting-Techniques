@@ -27,6 +27,11 @@ class MySQLExpensesPersistence:
             f"FROM family_expenses, expense_category " \
             f"WHERE family_expenses.category_id = expense_category.category_id"
 
+        self._INSERT_EXPENSE = \
+            f"INSERT INTO family_expenses " \
+            f"(category_id, expense_amount, expense_date) " \
+            f"values(%s, %s, %s)"
+
     def get_all_expenses(self) -> list:
         """Returns a list of all expenses."""
         try:
@@ -40,3 +45,20 @@ class MySQLExpensesPersistence:
 
         except Exception as e:
             print(f"Problem accessing database: {e}") 
+            
+
+    def add_expense(self, category_id, amount, expense_date):
+        """Saves a new family expense."""
+        try:
+            with self._db_pool.get_connection() as connection:
+                with connection.cursor() as cursor:
+                    expense = (category_id, amount, expense_date)
+                    cursor.execute(self._INSERT_EXPENSE, expense)
+                    connection.commit()
+                    return cursor.lastrowid
+
+        except Exception as error:
+            print(f"Unable to save expense: {error}")
+
+
+        
