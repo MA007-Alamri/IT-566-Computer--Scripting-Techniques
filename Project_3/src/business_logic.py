@@ -17,3 +17,11 @@ class FamilyExpensesServices:
         """Adds a new family expense."""
         results = self.DB.add_expense(category_id, amount, expense_date)
         return results
+
+    def total_expenses(self):
+        """Returns the total family expenses."""
+        expenses = self.get_all_expenses()
+        total = sum(item[3] for item in expenses)
+        return total
+
+    
