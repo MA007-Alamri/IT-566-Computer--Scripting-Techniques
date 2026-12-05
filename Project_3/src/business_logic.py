@@ -12,3 +12,8 @@ class FamilyExpensesServices:
         """Returns all family expenses."""
         results = self.DB.get_all_expenses()
         return results
+
+    def add_expense(self, category_id, amount, expense_date):
+        """Adds a new family expense."""
+        results = self.DB.add_expense(category_id, amount, expense_date)
+        return results
