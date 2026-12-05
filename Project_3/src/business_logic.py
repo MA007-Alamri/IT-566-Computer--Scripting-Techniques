@@ -28,3 +28,8 @@ class FamilyExpensesServices:
         """Returns expenses for a selected category."""
         results = self.DB.get_expenses_by_category(category)
         return results
+
+    def get_expenses_by_date(self, from_date, to_date) -> list:
+        """Returns expenses by date."""
+        results = self.DB.get_expenses_by_date(from_date, to_date)
+        return results
