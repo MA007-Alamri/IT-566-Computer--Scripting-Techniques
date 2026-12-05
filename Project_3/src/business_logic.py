@@ -24,4 +24,7 @@ class FamilyExpensesServices:
         total = sum(item[3] for item in expenses)
         return total
 
-    
+    def get_expenses_by_category(self, category) -> list:
+        """Returns expenses for a selected category."""
+        results = self.DB.get_expenses_by_category(category)
+        return results
