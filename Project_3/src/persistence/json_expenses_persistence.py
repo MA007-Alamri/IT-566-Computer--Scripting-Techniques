@@ -29,4 +29,15 @@ class JsonExpensesPersistence:
                 old_records.append(expense)
 
         return old_records
+
+    def save_expenses(self, expenses, period):
+        family_records = self.filter_month_expenses(expenses, period)
+        filename = f"Alamri_Family_{period}.json"
+        try:
+            old_records = self.read_json_file(filename)
+        except FileNotFoundError:
+            old_records = []
+        old_records = self.merge_expenses(old_records, family_records)
+
+        self.write_json_file(filename, old_records)
     
