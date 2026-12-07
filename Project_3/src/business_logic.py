@@ -68,3 +68,17 @@ class FamilyExpensesServices:
 
         return results
     
+    def export_database_expenses(self):
+        expenses = self.get_all_expenses()
+        records = []
+        if expenses is None:
+            return
+
+        for expense in expenses:
+            records.append({
+                "date": expense[1],
+                "category": expense[2],
+                "amount": expense[3]
+            })
+
+        self.CSV.export_expenses(records)
