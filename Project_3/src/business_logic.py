@@ -47,3 +47,16 @@ class FamilyExpensesServices:
     def load_expenses_from_file(self, period) -> list:
         results = self.JSON.load_expenses(period)
         return results
+
+    def find_file_expenses_by_category(self, period, category) -> list:
+        saved_expenses = self.load_expenses_from_file(period)
+        results = []
+
+    def find_file_expenses_by_category(self, period, category) -> list:
+        saved_expenses = self.load_expenses_from_file(period)
+        results = []
+        for expense in saved_expenses:
+            if expense["category"].lower() == category.lower():
+                results.append(expense)
+
+        return results
