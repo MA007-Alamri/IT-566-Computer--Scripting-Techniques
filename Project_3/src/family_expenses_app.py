@@ -1,5 +1,6 @@
 """Implements the family expenses user interface."""
 
+import sys
 from business_logic import FamilyExpensesServices
 
 
@@ -18,3 +19,20 @@ class FamilyExpensesApp:
         print("6. Open JSON File")
         print("7. Download CSV Report")
         print("8. Exit")
+
+    def process_menu_choice(self) -> None:
+        menu_choice = input("Select a number from 1 to 8: ")
+
+        match menu_choice:
+            case "1": self.add_expense()
+            case "2": self.view_expenses()
+            case "3": self.find_expenses()
+            case "4": self.total_expenses()
+            case "5": self.save_expenses()
+            case "6": self.open_json_file()
+            case "7": self.export_csv_report()
+            case "8": sys.exit()
+            case _: print("Invalid menu choice.")
+
+        
+
