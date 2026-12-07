@@ -16,9 +16,17 @@ class JsonExpensesPersistence:
 
     def filter_month_expenses(self, expenses, period) -> list:
         family_records = []
-
         for expense in expenses:
             if expense["date"][:7] == period:
                 family_records.append(expense)
 
         return family_records
+
+    def merge_expenses(self, old_records, family_records):
+        for expense in family_records:
+            found = any(item == expense for item in old_records)
+            if not found:
+                old_records.append(expense)
+
+        return old_records
+    
