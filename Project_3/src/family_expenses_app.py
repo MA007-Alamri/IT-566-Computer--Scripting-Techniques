@@ -38,3 +38,17 @@ class FamilyExpensesApp:
         while True:
             self.display_menu()
             self.process_menu_choice()
+
+    def add_expense(self) -> None:
+        try:
+            amount = float(input("Expense amount: $"))
+            category = input("Expense category: ")
+            date = input("Expense date (YYYY-MM-DD): ")
+            expense = {"amount": amount, "category": category, "date": date}
+            self.services.add_family_expense(expense)
+            print("Expense added.")
+
+        except ValueError:
+            print("Invalid amount.")
+
+            
