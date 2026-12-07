@@ -41,3 +41,7 @@ class FamilyExpensesServices:
         results = self.DB.get_expenses_by_category_and_date(category, from_date, to_date)
         return results
 
+    def save_expenses_to_file(self, expenses, period):
+        self.JSON.save_expenses(expenses, period)
+        
+
