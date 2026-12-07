@@ -2,13 +2,14 @@
 
 from persistence.mysql_expenses_persistence import MySQLExpensesPersistence
 from persistence.json_expenses_persistence import JsonExpensesPersistence
-
+from reports.csv_report import FamilyCSVReport
 
 class FamilyExpensesServices:
 
     def __init__(self, config: dict) -> None:
         self.DB = MySQLExpensesPersistence(config)
         self.JSON = JsonExpensesPersistence()
+        self.CSV = FamilyCSVReport()
 
     def get_all_expenses(self) -> list:
         """Returns all family expenses."""
