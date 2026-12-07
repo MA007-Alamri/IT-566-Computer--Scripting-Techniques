@@ -34,5 +34,7 @@ class FamilyExpensesApp:
             case "8": sys.exit()
             case _: print("Invalid menu choice.")
 
-        
-
+    def start(self) -> None:
+        while True:
+            self.display_menu()
+            self.process_menu_choice()
