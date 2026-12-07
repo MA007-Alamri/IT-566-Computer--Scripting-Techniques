@@ -1,12 +1,14 @@
 """Implements the family expenses business logic."""
 
 from persistence.mysql_expenses_persistence import MySQLExpensesPersistence
+from persistence.json_expenses_persistence import JsonExpensesPersistence
 
 
 class FamilyExpensesServices:
 
     def __init__(self, config: dict) -> None:
         self.DB = MySQLExpensesPersistence(config)
+        self.JSON = JsonExpensesPersistence()
 
     def get_all_expenses(self) -> list:
         """Returns all family expenses."""
