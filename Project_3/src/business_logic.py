@@ -43,5 +43,7 @@ class FamilyExpensesServices:
 
     def save_expenses_to_file(self, expenses, period):
         self.JSON.save_expenses(expenses, period)
-        
 
+    def load_expenses_from_file(self, period) -> list:
+        results = self.JSON.load_expenses(period)
+        return results
