@@ -10,3 +10,8 @@ class JsonExpensesPersistence:
         """Writes family expenses to a JSON file."""
         with open(filename, "w") as family_file:
             family_file.write(json.dumps(records, indent=4))
+
+    def read_json_file(self, filename):
+        """Reads family expenses from a JSON file."""
+        with open(filename, "r") as family_file:
+            return json.load(family_file)
