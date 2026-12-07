@@ -10,6 +10,7 @@ class FamilyExpensesServices:
         self.DB = MySQLExpensesPersistence(config)
         self.JSON = JsonExpensesPersistence()
         self.CSV = FamilyCSVReport()
+        self.expenses = []
 
     def get_all_expenses(self) -> list:
         """Returns all family expenses."""
@@ -20,6 +21,9 @@ class FamilyExpensesServices:
         """Adds a new family expense."""
         results = self.DB.add_expense(category_id, amount, expense_date)
         return results
+
+    def add_family_expense(self, expense):
+        self.expenses.append(expense)
 
     def total_expenses(self):
         """Returns the total family expenses."""
