@@ -86,3 +86,12 @@ class FamilyExpensesServices:
             })
 
         self.CSV.export_expenses(records)
+
+    def find_current_expenses_by_category(self, category) -> list:
+        results = []
+        for expense in self.expenses:
+            if expense["category"].lower() == category.lower():
+                results.append(expense)
+        return results
+
+    

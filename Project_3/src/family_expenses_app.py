@@ -63,3 +63,33 @@ class FamilyExpensesApp:
                            expense["amount"]])
 
         print(table)
+
+    def find_expenses(self) -> None:
+        print("1. Find by Category")
+        print("2. Find by Date")
+        print("3. Find by Category and Date")
+        print("4. Back to Main Menu")
+
+        choice = input("Choose an option: ")
+        match choice:
+            case "1": self.find_by_category()
+            case "2": self.find_by_date()
+            case "3": self.find_by_category_and_date()
+            case "4": return
+            case _: print("Invalid choice.")
+
+    def find_by_category(self) -> None:
+        category = input("Expense category: ")
+        expenses = self.services.find_current_expenses_by_category(category)
+
+        table = PrettyTable()
+        table.field_names = ["Date", "Category", "Amount"]
+
+        for expense in expenses:
+            table.add_row([expense["date"],
+                           expense["category"],
+                           expense["amount"]])
+
+        print(table)
+
+        
