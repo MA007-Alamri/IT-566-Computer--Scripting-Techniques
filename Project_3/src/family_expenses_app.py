@@ -112,17 +112,20 @@ class FamilyExpensesApp:
     def find_by_date(self) -> None:
         from_date = input("From date (YYYY-MM-DD): ")
         to_date = input("To date (YYYY-MM-DD): ")
-
-        expenses = self.services.find_current_expenses_by_date(from_date, to_date)
         table = PrettyTable()
         table.field_names = ["Date", "Category", "Amount"]
 
-        for expense in expenses:
-            table.add_row([expense["date"],
-                           expense["category"],
-                           expense["amount"]])
+        if self.search_source == "1":
+            expenses = self.services.find_current_expenses_by_date(from_date, to_date)
+            for expense in expenses:
+                table.add_row([expense["date"], expense["category"], expense["amount"]])
+        else:
+            expenses = self.services.get_expenses_by_date(from_date, to_date)
+            if expenses is not None:
+                for expense in expenses:
+                    table.add_row([expense[1], expense[2], expense[3]])
 
-        print(table)  
+        print(table)
 
     def find_by_category_and_date(self) -> None:
         category = input("Expense category: ")
