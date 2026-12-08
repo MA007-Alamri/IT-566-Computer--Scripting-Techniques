@@ -6,6 +6,7 @@ name = "pypi"
 [packages]
 pyyaml = "*"
 mysql-connector-python = "*"
+prettytable = "*"
 
 [dev-packages]
 
