@@ -2,6 +2,7 @@
 
 import sys
 from business_logic import FamilyExpensesServices
+from prettytable import PrettyTable
 
 
 class FamilyExpensesApp:
@@ -51,4 +52,14 @@ class FamilyExpensesApp:
         except ValueError:
             print("Invalid amount.")
 
-            
+    def view_expenses(self) -> None:
+        expenses = self.services.expenses
+        table = PrettyTable()
+        table.field_names = ["Date", "Category", "Amount"]
+
+        for expense in expenses:
+            table.add_row([expense["date"],
+                           expense["category"],
+                           expense["amount"]])
+
+        print(table)
