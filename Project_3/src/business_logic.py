@@ -110,4 +110,9 @@ class FamilyExpensesServices:
                     results.append(expense)
 
         return results
-    
+
+    def total_current_expenses(self):
+        total = 0
+        for expense in self.expenses:
+            total += expense["amount"]
+        return total

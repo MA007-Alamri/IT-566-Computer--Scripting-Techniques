@@ -144,4 +144,19 @@ class FamilyExpensesApp:
                 for e in expenses:
                     table.add_row([e[1], e[2], e[3]])
         print(table)
+
+    def total_expenses(self) -> None:
+        print("1. Current Expenses")
+        print("2. Database Expenses")
+        choice = input("Choose an option: ")
+        match choice:
+            case "1":
+                total = self.services.total_current_expenses()
+            case "2":
+                total = self.services.total_expenses()
+            case _:
+                print("Invalid choice.")
+                return
+
+        print(f"Total Expenses: ${total:.2f}")
     
