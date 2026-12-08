@@ -101,4 +101,13 @@ class FamilyExpensesServices:
                 results.append(expense)
 
         return results
+
+    def find_current_expenses_by_category_and_date(self, category, from_date, to_date) -> list:
+        results = []
+        for expense in self.expenses:
+            if expense["category"].lower() == category.lower():
+                if from_date <= expense["date"] <= to_date:
+                    results.append(expense)
+
+        return results
     
