@@ -65,6 +65,15 @@ class FamilyExpensesApp:
         print(table)
 
     def find_expenses(self) -> None:
+        print("1. Current Expenses")
+        print("2. Database Expenses")
+
+        self.search_source = input("Select search source: ")
+
+        if self.search_source not in ["1", "2"]:
+            print("Invalid choice.")
+            return
+        
         print("1. Find by Category")
         print("2. Find by Date")
         print("3. Find by Category and Date")
@@ -80,16 +89,24 @@ class FamilyExpensesApp:
 
     def find_by_category(self) -> None:
         category = input("Expense category: ")
-        expenses = self.services.find_current_expenses_by_category(category)
-
         table = PrettyTable()
         table.field_names = ["Date", "Category", "Amount"]
 
-        for expense in expenses:
-            table.add_row([expense["date"],
-                           expense["category"],
-                           expense["amount"]])
+        if self.search_source == "1":
+            expenses = self.services.find_current_expenses_by_category(category)
+            for expense in expenses:
+                table.add_row([expense["date"],
+                               expense["category"],
+                               expense["amount"]])
+        else:
+            expenses = self.services.get_expenses_by_category(category)
+            if expenses is None:
+                return
 
+            for expense in expenses:
+                table.add_row([expense[1],
+                               expense[2],
+                               expense[3]])
         print(table)
 
     def find_by_date(self) -> None:
