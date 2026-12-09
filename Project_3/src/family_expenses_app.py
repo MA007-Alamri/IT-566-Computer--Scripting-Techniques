@@ -197,3 +197,6 @@ class FamilyExpensesApp:
 
         print(table)
             
+    def export_csv_report(self) -> None:
+        """Exports database expenses to a CSV file."""
+        self.services.export_database_expenses()

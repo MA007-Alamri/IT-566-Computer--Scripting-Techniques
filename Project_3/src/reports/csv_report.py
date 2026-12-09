@@ -15,3 +15,5 @@ class FamilyCSVReport:
             writer = csv.DictWriter(f, fieldnames=expenses[0].keys())
             writer.writeheader()
             writer.writerows(expenses)
+
+            
