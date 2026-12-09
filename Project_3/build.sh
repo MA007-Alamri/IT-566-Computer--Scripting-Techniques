@@ -68,3 +68,30 @@ install() {
 check_doc_strings() {
     $PYTHON -m pipenv run python -m pydocstyle -v $SRC_DIR/
 }
+
+process_arguments() {
+    case "$1" in
+        --help)
+            display_usage
+            help
+            ;;
+        --checktools)
+            check_tools
+            ;;
+        --runtests)
+            runtests
+            ;;
+        --runmain)
+            runmain
+            ;;
+        --install)
+            install
+            ;;
+        --docstrings)
+            check_doc_strings
+            ;;
+        *)
+            default_action
+            ;;
+    esac
+}
