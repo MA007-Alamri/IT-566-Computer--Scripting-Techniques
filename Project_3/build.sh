@@ -95,3 +95,9 @@ process_arguments() {
             ;;
     esac
 }
+
+main() {
+    process_arguments "$1"
+}
+
+main "$@"
