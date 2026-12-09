@@ -10,6 +10,7 @@ prettytable = "*"
 
 [dev-packages]
 pytest = "*"
+pydocstyle = "*"
 
 [requires]
 python_version = "3.13"
