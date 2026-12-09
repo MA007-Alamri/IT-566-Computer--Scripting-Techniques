@@ -64,3 +64,7 @@ install() {
     $PYTHON -m pipenv install --dev
     $PYTHON -m pipenv install
 }
+
+check_doc_strings() {
+    $PYTHON -m pipenv run python -m pydocstyle -v $SRC_DIR/
+}
