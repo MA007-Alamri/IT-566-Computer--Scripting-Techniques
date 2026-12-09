@@ -6,7 +6,13 @@ declare -r TESTS_DIR="tests"
 declare -r DOCS_DIR="docs"
 
 # Required development tools
-declare -r TOOLS="git python pipenv"
+    if [[ "$OSTYPE" == "msys"* || "$OSTYPE" == "cygwin"* ]]; then
+        declare -r PYTHON="python"
+    else
+        declare -r PYTHON="python3"
+    fi
+
+    declare -r TOOLS="git $PYTHON"
 
 check_tools() {
 
@@ -19,6 +25,8 @@ check_tools() {
             exit 1
         fi
     done
+    $PYTHON -m pipenv --version
+
 }
 
 display_usage() {
@@ -37,7 +45,7 @@ default_action() {
 }
 
 runtests() {
-    python -m pipenv run python -m pytest $TESTS_DIR/
+    $PYTHON -m pipenv run python -m pytest $TESTS_DIR/
 }
 
 runmain() {
