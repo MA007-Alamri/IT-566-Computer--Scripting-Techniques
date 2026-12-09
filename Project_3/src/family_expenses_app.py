@@ -182,4 +182,18 @@ class FamilyExpensesApp:
                 self.services.save_expenses_to_file(
                     self.services.expenses, period)
                 self.services.save_expenses_to_database()
+
+    def open_json_file(self) -> None:
+        """Displays expenses saved in a JSON file."""
+        period = input("Enter month (YYYY-MM): ")
+        expenses = self.services.load_expenses_from_file(period)
+
+        table = PrettyTable()
+        table.field_names = ["Date", "Category", "Amount"]
+        for expense in expenses:
+            table.add_row([expense["date"],
+                           expense["category"],
+                           expense["amount"]])
+
+        print(table)
             
