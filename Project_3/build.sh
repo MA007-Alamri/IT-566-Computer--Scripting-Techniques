@@ -30,3 +30,8 @@ display_usage() {
     echo "--runtests : Run tests"
     echo "--docstrings : Check docstrings"
 }
+
+default_action() {
+    check_tools
+    display_usage
+}
