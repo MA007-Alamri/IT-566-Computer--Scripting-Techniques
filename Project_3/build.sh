@@ -60,3 +60,7 @@ runmain() {
     fi
 }
 
+install() {
+    $PYTHON -m pipenv install --dev
+    $PYTHON -m pipenv install
+}
