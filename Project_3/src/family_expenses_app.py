@@ -7,11 +7,14 @@ from datetime import datetime
 
 
 class FamilyExpensesApp:
+    """Manage the family expenses application."""
 
     def __init__(self, config: dict) -> None:
+        """Initialize the family expenses application."""
         self.services = FamilyExpensesServices(config)
 
     def display_menu(self):
+        """Display the main menu."""
         print("\nAlamri Monthly Expense Tracker")
         print("1. Add Family Expense")
         print("2. View Monthly Expenses")
@@ -23,6 +26,7 @@ class FamilyExpensesApp:
         print("8. Exit")
 
     def process_menu_choice(self) -> None:
+        """Process the selected menu choice."""
         menu_choice = input("Select a number from 1 to 8: ")
 
         match menu_choice:
@@ -37,11 +41,13 @@ class FamilyExpensesApp:
             case _: print("Invalid menu choice.")
 
     def start(self) -> None:
+        """Start the application."""
         while True:
             self.display_menu()
             self.process_menu_choice()
 
     def add_expense(self) -> None:
+        """Add a family expense."""
         try:
             amount = float(input("Expense amount: $"))
             category = input("Expense category: ")
@@ -55,6 +61,7 @@ class FamilyExpensesApp:
             print("Invalid amount or date.")
 
     def view_expenses(self) -> None:
+        """View family expenses."""
         expenses = self.services.expenses
         table = PrettyTable()
         table.field_names = ["Date", "Category", "Amount"]
@@ -67,6 +74,7 @@ class FamilyExpensesApp:
         print(table)
 
     def find_expenses(self) -> None:
+        """Find family expenses."""
         print("1. Current Expenses")
         print("2. Database Expenses")
 
@@ -90,6 +98,7 @@ class FamilyExpensesApp:
             case _: print("Invalid choice.")
 
     def find_by_category(self) -> None:
+        """Find expenses by category."""
         category = input("Expense category: ")
         table = PrettyTable()
         table.field_names = ["Date", "Category", "Amount"]
@@ -112,6 +121,7 @@ class FamilyExpensesApp:
         print(table)
 
     def find_by_date(self) -> None:
+        """Find expenses by date."""
         from_date = input("From date (YYYY-MM-DD): ")
         to_date = input("To date (YYYY-MM-DD): ")
         table = PrettyTable()
@@ -130,6 +140,7 @@ class FamilyExpensesApp:
         print(table)
 
     def find_by_category_and_date(self) -> None:
+        """Find expenses by category and date."""
         category = input("Expense category: ")
         from_date = input("From date (YYYY-MM-DD): ")
         to_date = input("To date (YYYY-MM-DD): ")
@@ -148,6 +159,7 @@ class FamilyExpensesApp:
         print(table)
 
     def total_expenses(self) -> None:
+        """Calculate total expenses."""
         print("1. Current Expenses")
         print("2. Database Expenses")
         choice = input("Choose an option: ")
@@ -164,6 +176,7 @@ class FamilyExpensesApp:
 
 
     def save_expenses(self):
+        """Save family expenses."""
         print("1. JSON File")
         print("2. MySQL Database")
         print("3. Both")
@@ -184,7 +197,7 @@ class FamilyExpensesApp:
                 self.services.save_expenses_to_database()
 
     def open_json_file(self) -> None:
-        """Displays expenses saved in a JSON file."""
+        """Display expenses saved in a JSON file."""
         period = input("Enter month (YYYY-MM): ")
         expenses = self.services.load_expenses_from_file(period)
 
@@ -198,5 +211,5 @@ class FamilyExpensesApp:
         print(table)
             
     def export_csv_report(self) -> None:
-        """Exports database expenses to a CSV file."""
+        """Export database expenses to a CSV file."""
         self.services.export_database_expenses()
