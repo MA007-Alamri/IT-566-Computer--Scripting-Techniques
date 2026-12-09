@@ -20,3 +20,13 @@ check_tools() {
         fi
     done
 }
+
+display_usage() {
+    echo "Available commands:"
+    echo "--checktools : Check required tools"
+    echo "--help : Show available commands"
+    echo "--install : Install packages"
+    echo "--runmain : Run application"
+    echo "--runtests : Run tests"
+    echo "--docstrings : Check docstrings"
+}
