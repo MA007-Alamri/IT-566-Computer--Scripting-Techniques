@@ -120,14 +120,19 @@ class FamilyExpensesServices:
 
     def save_expenses_to_database(self):
         for expense in self.expenses:
+            if expense.get("saved_to_db"):
+                continue
             category = expense["category"]
             category_id = self.DB.get_category_id(category)
 
             if category_id is None:
                 category_id = self.DB.add_category(category)
 
-            self.DB.add_expense(category_id,
-                                expense["amount"],
-                                expense["date"])
+            expense_id = self.DB.add_expense(
+                category_id,
+                expense["amount"],
+                expense["date"])
 
+            if expense_id is not None:
+                expense["saved_to_db"] = True
             
