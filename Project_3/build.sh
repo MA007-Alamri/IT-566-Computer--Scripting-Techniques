@@ -35,3 +35,7 @@ default_action() {
     check_tools
     display_usage
 }
+
+runtests() {
+    python -m pipenv run python -m pytest $TESTS_DIR/
+}
