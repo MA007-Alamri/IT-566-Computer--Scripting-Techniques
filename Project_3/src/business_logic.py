@@ -116,3 +116,18 @@ class FamilyExpensesServices:
         for expense in self.expenses:
             total += expense["amount"]
         return total
+
+
+    def save_expenses_to_database(self):
+        for expense in self.expenses:
+            category = expense["category"]
+            category_id = self.DB.get_category_id(category)
+
+            if category_id is None:
+                category_id = self.DB.add_category(category)
+
+            self.DB.add_expense(category_id,
+                                expense["amount"],
+                                expense["date"])
+
+            

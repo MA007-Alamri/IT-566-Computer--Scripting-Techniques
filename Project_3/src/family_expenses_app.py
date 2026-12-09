@@ -3,6 +3,7 @@
 import sys
 from business_logic import FamilyExpensesServices
 from prettytable import PrettyTable
+from datetime import datetime
 
 
 class FamilyExpensesApp:
@@ -45,12 +46,13 @@ class FamilyExpensesApp:
             amount = float(input("Expense amount: $"))
             category = input("Expense category: ")
             date = input("Expense date (YYYY-MM-DD): ")
+            datetime.strptime(date, "%Y-%m-%d")
             expense = {"amount": amount, "category": category, "date": date}
             self.services.add_family_expense(expense)
             print("Expense added.")
 
         except ValueError:
-            print("Invalid amount.")
+            print("Invalid amount or date.")
 
     def view_expenses(self) -> None:
         expenses = self.services.expenses
@@ -159,4 +161,15 @@ class FamilyExpensesApp:
                 return
 
         print(f"Total Expenses: ${total:.2f}")
-    
+
+
+    def save_expenses(self):
+        print("1. JSON File")
+        print("2. MySQL Database")
+        print("3. Both")
+
+        choice = input("Enter your choice: ")
+
+        match choice:
+            case "2":
+                self.services.save_expenses_to_database()
