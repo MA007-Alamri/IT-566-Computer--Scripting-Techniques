@@ -39,3 +39,16 @@ default_action() {
 runtests() {
     python -m pipenv run python -m pytest $TESTS_DIR/
 }
+
+runmain() {
+    if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+        python3 -m pipenv run python3 $SRC_DIR/main.py
+    elif [[ "$OSTYPE" == "darwin"* ]]; then
+        python3 -m pipenv run python3 $SRC_DIR/main.py
+    elif [[ "$OSTYPE" == "msys"* || "$OSTYPE" == "cygwin"* ]]; then
+        python -m pipenv run python $SRC_DIR/main.py
+    else
+        echo "Unsupported operating system"
+    fi
+}
+
