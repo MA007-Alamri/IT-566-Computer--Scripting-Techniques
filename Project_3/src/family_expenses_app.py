@@ -177,3 +177,9 @@ class FamilyExpensesApp:
                     self.services.expenses, period)
             case "2":
                 self.services.save_expenses_to_database()
+            case "3":
+                period = input("Enter month (YYYY-MM): ")
+                self.services.save_expenses_to_file(
+                    self.services.expenses, period)
+                self.services.save_expenses_to_database()
+            
