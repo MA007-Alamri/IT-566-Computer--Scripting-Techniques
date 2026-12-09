@@ -51,6 +51,10 @@ class MySQLExpensesPersistence:
             f"AND category_name = %s " \
             f"AND expense_date >= %s AND expense_date <= %s"
 
+        self._SELECT_CATEGORY_ID = \
+            f"SELECT category_id FROM expense_category " \
+            f"WHERE category_name = %s"
+
 
     def get_all_expenses(self) -> list:
         """Returns a list of all expenses."""
@@ -116,3 +120,16 @@ class MySQLExpensesPersistence:
                     return cursor.fetchall()
         except Exception as e:
             print(f"Problem accessing database: {e}")
+
+    def get_category_id(self, category):
+        """Returns the category ID."""
+        try:
+            with self._db_pool.get_connection() as connection:
+                with connection.cursor() as cursor:
+                    cursor.execute(self._SELECT_CATEGORY_ID, (category,))
+                    result = cursor.fetchone()
+                    if result is not None:
+                        return result[0]
+        except Exception as e:
+            print(f"Problem accessing database: {e}")
+            
