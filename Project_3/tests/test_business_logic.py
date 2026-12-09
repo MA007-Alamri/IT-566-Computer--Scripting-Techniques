@@ -18,3 +18,12 @@ class TestFamilyExpenses(unittest.TestCase):
         services.add_family_expense(expense)
 
         assert len(services.expenses) == 1
+
+    def test_total_current_expenses(self):
+     with patch("business_logic.MySQLExpensesPersistence"):
+        services = FamilyExpensesServices({})
+
+     services.add_family_expense({"amount": 50})
+     services.add_family_expense({"amount": 30})
+
+     assert services.total_current_expenses() == 80
