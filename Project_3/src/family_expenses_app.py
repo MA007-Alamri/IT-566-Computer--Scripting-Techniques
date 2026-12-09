@@ -171,5 +171,9 @@ class FamilyExpensesApp:
         choice = input("Enter your choice: ")
 
         match choice:
+            case "1":
+                period = input("Enter month (YYYY-MM): ")
+                self.services.save_expenses_to_file(
+                    self.services.expenses, period)
             case "2":
                 self.services.save_expenses_to_database()
